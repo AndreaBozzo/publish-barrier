@@ -109,14 +109,14 @@ Lakekeeper returned HTTP 200 on successful multi-table POSTs. The REST
 specification lists HTTP 204, and iceberg-go accepted the observed 200.
 [Multi-table helper](https://github.com/apache/iceberg-go/blob/v0.8.0/catalog/multi_table_transaction.go),
 [transaction payload](https://github.com/apache/iceberg-go/blob/v0.8.0/table/commit.go),
-[Lakekeeper status draft](drafts/lakekeeper-multi-table-commit-status.md)
+[Lakekeeper status draft](drafts/lakekeeper-multi-table-commit-status.md), filed as [lakekeeper#2388](https://github.com/lakekeeper/lakekeeper/issues/2388)
 
 The multi-table REST status map at `catalog/rest/rest.go:1984-1991` omits
 the single-table `ErrCommitRejected` wrappers. With an injected 400, it
 returned `rest.ErrBadRequest` alone. The publisher treated the result as
 ambiguous and safely reconciled before retry. The original PR explicitly
 left that path out of scope. The draft records the open and closed
-issue searches and proposes reusing the status map. [Upstream draft](drafts/iceberg-go-multi-table-commit-rejection.md)
+issue searches and proposes reusing the status map. [Upstream draft](drafts/iceberg-go-multi-table-commit-rejection.md), filed as [iceberg-go#2868](https://github.com/apache/iceberg-go/issues/2868)
 
 ## Is this more than a spike?
 
