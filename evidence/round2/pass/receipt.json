@@ -1,0 +1,24 @@
+{
+  "run_id": "A",
+  "tables": [
+    {
+      "table": "s7_18efa087df35bed8.orders",
+      "table_uuid": "01a25b7d-828e-7485-ad85-a782f5cce093",
+      "run_id": "A",
+      "snapshot_id": 8696601950358057400,
+      "row_count": 3,
+      "parquet": {
+        "path": "orders/snapshot.parquet",
+        "sha256": "51e462ad8c026e2184c5912b51945b90e9b0459e06f6801c286a05e3a34175bf"
+      },
+      "dataprof": {
+        "path": "orders/dataprof.json",
+        "sha256": "570e3b0cc851d39c2b8b52afcedda8f7d8e84f45217e8069ffbe5f51e7cb0861"
+      },
+      "dbt": {
+        "path": "orders/run_results.json",
+        "sha256": "b1d777a9d65617b279f642509d784fcbb7a67aba98ebe57594783bffa7984d09"
+      }
+    }
+  ]
+}

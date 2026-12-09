@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "verdict": "fail",
+  "scope": "full_source",
+  "evidence": {
+    "coverage": "complete"
+  },
+  "checks": [
+    {
+      "code": "min_rows",
+      "expected": {
+        "comparison": "at_least",
+        "value": 2
+      },
+      "observed": 1,
+      "scope": "full_source",
+      "evidence": {
+        "coverage": "complete"
+      },
+      "status": "failed",
+      "message": "fewer rows were read than the required minimum"
+    },
+    {
+      "code": "max_null_percentage",
+      "column": "order_id",
+      "expected": {
+        "comparison": "at_most",
+        "value": 0.0
+      },
+      "observed": 0.0,
+      "scope": "full_source",
+      "evidence": {
+        "coverage": "complete"
+      },
+      "status": "passed",
+      "message": "this column's null percentage is within the allowance"
+    }
+  ],
+  "generator": {
+    "version": "0.15.1",
+    "commit": "6f300801301f44656b7bf8d4389c4b16831cf71d",
+    "dirty": false
+  },
+  "source_identity": null
+}

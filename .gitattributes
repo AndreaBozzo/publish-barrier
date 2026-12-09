@@ -1,0 +1,2 @@
+# Gate evidence is hashed by its receipts: store it byte for byte.
+evidence/** -text

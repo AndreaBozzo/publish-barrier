@@ -1,0 +1,11 @@
+{
+  "table": "s7_18efa087df35bed8.orders",
+  "table_uuid": "01a25b7d-828e-7485-ad85-a782f5cce093",
+  "run_id": "A",
+  "snapshot_id": 8696601950358057400,
+  "row_count": 3,
+  "parquet": {
+    "path": "snapshot.parquet",
+    "sha256": "51e462ad8c026e2184c5912b51945b90e9b0459e06f6801c286a05e3a34175bf"
+  }
+}

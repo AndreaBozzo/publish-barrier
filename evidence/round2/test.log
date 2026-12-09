@@ -1,0 +1,557 @@
+?   	publish-barrier/cmd/demo	[no test files]
+?   	publish-barrier/cmd/export	[no test files]
+?   	publish-barrier/cmd/publish	[no test files]
+?   	publish-barrier/cmd/read	[no test files]
+=== RUN   TestScenarioS6CommitErrors
+=== RUN   TestScenarioS6CommitErrors/409
+    errors_test.go:21: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s6_409_18efa081e33a74c0.orders":1666075062183523383},"snapshot_id":1666075062183523383,"ever_on_main":true}
+    errors_test.go:21: reader [seed] {"table":"s6_409_18efa081e33a74c0.orders","snapshot_id":1666075062183523383,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[1666075062183523383]}
+    errors_test.go:22: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s6_409_18efa081e33a74c0.orders":8487136152750897163},"snapshot_id":8487136152750897163}
+    errors_test.go:22: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"s6_409_18efa081e33a74c0.orders":1476633025345820276},"snapshot_id":1476633025345820276}
+    errors_test.go:27: publisher exit 0: {"outcome":"published","run_id":"B","batch_seq":2,"snapshots":{"s6_409_18efa081e33a74c0.orders":1476633025345820276},"snapshot_id":1476633025345820276,"ever_on_main":true}
+    errors_test.go:29: commit returned rest.errorResponse "CatalogCommitConflicts: CatalogCommitConflicts, context: { expected: 1666075062183523383, found: 1476633025345820276 } => Requirement failed: Branch or tag `main`'s snapshot has changed"; is REST conflict=true, table conflict=true, unknown=false, EOF=false, deadline=false
+    errors_test.go:29: unwrap: *fmt.wrapErrors "REST error: commit failed, refresh and try again"
+    errors_test.go:33: Lakekeeper commit HTTP statuses: [409], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_409_18efa081e33a74c0/tables/orders]
+    errors_test.go:34: reader [after raw 409] {"table":"s6_409_18efa081e33a74c0.orders","snapshot_id":1476633025345820276,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[1666075062183523383,1476633025345820276]}
+=== RUN   TestScenarioS6CommitErrors/raw/504
+    errors_test.go:51: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s6_raw_504_18efa083a77fe6c0.orders":6398748258697921057},"snapshot_id":6398748258697921057,"ever_on_main":true}
+    errors_test.go:51: reader [seed] {"table":"s6_raw_504_18efa083a77fe6c0.orders","snapshot_id":6398748258697921057,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[6398748258697921057]}
+    errors_test.go:52: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s6_raw_504_18efa083a77fe6c0.orders":8689511589389149343},"snapshot_id":8689511589389149343}
+    errors_test.go:69: commit returned rest.errorResponse "GatewayTimeout: proxy withheld the commit response"; is REST conflict=false, table conflict=false, unknown=true, EOF=false, deadline=false
+    errors_test.go:69: unwrap: *fmt.wrapError "REST error: commit failed due to unknown reason"
+    errors_test.go:69: unwrap: *errors.errorString "REST error"
+    errors_test.go:88: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_raw_504_18efa083a77fe6c0/tables/orders]
+    errors_test.go:89: reader [after ambiguous commit] {"table":"s6_raw_504_18efa083a77fe6c0.orders","snapshot_id":8689511589389149343,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[6398748258697921057,8689511589389149343]}
+=== RUN   TestScenarioS6CommitErrors/transaction/504
+    errors_test.go:51: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s6_transaction_504_18efa083efe080a0.orders":6046068939277089855},"snapshot_id":6046068939277089855,"ever_on_main":true}
+    errors_test.go:51: reader [seed] {"table":"s6_transaction_504_18efa083efe080a0.orders","snapshot_id":6046068939277089855,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[6046068939277089855]}
+    errors_test.go:52: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s6_transaction_504_18efa083efe080a0.orders":6370747926227143970},"snapshot_id":6370747926227143970}
+    errors_test.go:69: commit returned *table.commitStateUnknownError "GatewayTimeout: proxy withheld the commit response"; is REST conflict=false, table conflict=false, unknown=true, EOF=false, deadline=false
+    errors_test.go:69: unwrap: rest.errorResponse "GatewayTimeout: proxy withheld the commit response"
+    errors_test.go:69: unwrap: *fmt.wrapError "REST error: commit failed due to unknown reason"
+    errors_test.go:69: unwrap: *errors.errorString "REST error"
+    errors_test.go:83: commit returned *errors.errorString "transaction has already been committed"; is REST conflict=false, table conflict=false, unknown=false, EOF=false, deadline=false
+    errors_test.go:88: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_transaction_504_18efa083efe080a0/tables/orders]
+    errors_test.go:89: reader [after ambiguous commit] {"table":"s6_transaction_504_18efa083efe080a0.orders","snapshot_id":6370747926227143970,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[6046068939277089855,6370747926227143970]}
+=== RUN   TestScenarioS6CommitErrors/raw/closed
+    errors_test.go:51: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s6_raw_closed_18efa084386aceac.orders":3600412019483220458},"snapshot_id":3600412019483220458,"ever_on_main":true}
+    errors_test.go:51: reader [seed] {"table":"s6_raw_closed_18efa084386aceac.orders","snapshot_id":3600412019483220458,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[3600412019483220458]}
+    errors_test.go:52: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s6_raw_closed_18efa084386aceac.orders":8293322483509182456},"snapshot_id":8293322483509182456}
+    errors_test.go:69: commit returned *url.Error "Post \"http://127.0.0.1:62641/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_raw_closed_18efa084386aceac/tables/orders\": EOF"; is REST conflict=false, table conflict=false, unknown=false, EOF=true, deadline=false
+    errors_test.go:69: unwrap: *errors.errorString "EOF"
+    errors_test.go:88: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_raw_closed_18efa084386aceac/tables/orders]
+    errors_test.go:89: reader [after ambiguous commit] {"table":"s6_raw_closed_18efa084386aceac.orders","snapshot_id":8293322483509182456,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[3600412019483220458,8293322483509182456]}
+=== RUN   TestScenarioS6CommitErrors/transaction/closed
+    errors_test.go:51: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s6_transaction_closed_18efa0847ad017c0.orders":4855948612185714302},"snapshot_id":4855948612185714302,"ever_on_main":true}
+    errors_test.go:51: reader [seed] {"table":"s6_transaction_closed_18efa0847ad017c0.orders","snapshot_id":4855948612185714302,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[4855948612185714302]}
+    errors_test.go:52: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s6_transaction_closed_18efa0847ad017c0.orders":9030905799007030953},"snapshot_id":9030905799007030953}
+    errors_test.go:69: commit returned *table.commitStateUnknownError "Post \"http://127.0.0.1:62684/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_transaction_closed_18efa0847ad017c0/tables/orders\": EOF"; is REST conflict=false, table conflict=false, unknown=false, EOF=true, deadline=false
+    errors_test.go:69: unwrap: *url.Error "Post \"http://127.0.0.1:62684/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_transaction_closed_18efa0847ad017c0/tables/orders\": EOF"
+    errors_test.go:69: unwrap: *errors.errorString "EOF"
+    errors_test.go:83: commit returned *errors.errorString "transaction has already been committed"; is REST conflict=false, table conflict=false, unknown=false, EOF=false, deadline=false
+    errors_test.go:88: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_transaction_closed_18efa0847ad017c0/tables/orders]
+    errors_test.go:89: reader [after ambiguous commit] {"table":"s6_transaction_closed_18efa0847ad017c0.orders","snapshot_id":9030905799007030953,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[4855948612185714302,9030905799007030953]}
+=== RUN   TestScenarioS6CommitErrors/raw/deadline
+    errors_test.go:51: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s6_raw_deadline_18efa084b3c4a794.orders":221466570294218452},"snapshot_id":221466570294218452,"ever_on_main":true}
+    errors_test.go:51: reader [seed] {"table":"s6_raw_deadline_18efa084b3c4a794.orders","snapshot_id":221466570294218452,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[221466570294218452]}
+    errors_test.go:52: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s6_raw_deadline_18efa084b3c4a794.orders":6164902496634586443},"snapshot_id":6164902496634586443}
+    errors_test.go:69: commit returned *url.Error "Post \"http://127.0.0.1:61441/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_raw_deadline_18efa084b3c4a794/tables/orders\": context deadline exceeded"; is REST conflict=false, table conflict=false, unknown=false, EOF=false, deadline=true
+    errors_test.go:69: unwrap: context.deadlineExceededError "context deadline exceeded"
+    errors_test.go:88: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_raw_deadline_18efa084b3c4a794/tables/orders]
+    errors_test.go:89: reader [after ambiguous commit] {"table":"s6_raw_deadline_18efa084b3c4a794.orders","snapshot_id":6164902496634586443,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[221466570294218452,6164902496634586443]}
+=== RUN   TestScenarioS6CommitErrors/transaction/deadline
+    errors_test.go:51: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s6_transaction_deadline_18efa085a3653570.orders":6241932096568637133},"snapshot_id":6241932096568637133,"ever_on_main":true}
+    errors_test.go:51: reader [seed] {"table":"s6_transaction_deadline_18efa085a3653570.orders","snapshot_id":6241932096568637133,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[6241932096568637133]}
+    errors_test.go:52: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s6_transaction_deadline_18efa085a3653570.orders":2251131744544717618},"snapshot_id":2251131744544717618}
+    errors_test.go:69: commit returned *table.commitStateUnknownError "Post \"http://127.0.0.1:63795/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_transaction_deadline_18efa085a3653570/tables/orders\": context deadline exceeded"; is REST conflict=false, table conflict=false, unknown=false, EOF=false, deadline=true
+    errors_test.go:69: unwrap: *url.Error "Post \"http://127.0.0.1:63795/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_transaction_deadline_18efa085a3653570/tables/orders\": context deadline exceeded"
+    errors_test.go:69: unwrap: context.deadlineExceededError "context deadline exceeded"
+    errors_test.go:83: commit returned *errors.errorString "transaction has already been committed"; is REST conflict=false, table conflict=false, unknown=false, EOF=false, deadline=false
+    errors_test.go:88: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_transaction_deadline_18efa085a3653570/tables/orders]
+    errors_test.go:89: reader [after ambiguous commit] {"table":"s6_transaction_deadline_18efa085a3653570.orders","snapshot_id":2251131744544717618,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[6241932096568637133,2251131744544717618]}
+=== RUN   TestScenarioS6CommitErrors/raw_keep-alive_replay
+    errors_test.go:95: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s6_raw_replayed_18efa08699bb7a10.orders":7077709699083455044},"snapshot_id":7077709699083455044,"ever_on_main":true}
+    errors_test.go:95: reader [seed] {"table":"s6_raw_replayed_18efa08699bb7a10.orders","snapshot_id":7077709699083455044,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[7077709699083455044]}
+    errors_test.go:96: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s6_raw_replayed_18efa08699bb7a10.orders":5061860310939875271},"snapshot_id":5061860310939875271}
+    errors_test.go:102: CommitTable with keep-alive: <nil> <nil>
+    errors_test.go:104: Lakekeeper commit HTTP statuses: [200 200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_raw_replayed_18efa08699bb7a10/tables/orders /catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_raw_replayed_18efa08699bb7a10/tables/orders]
+    errors_test.go:105: both POSTs carried the same nonempty idempotency key
+    errors_test.go:106: reader [after replayed POST] {"table":"s6_raw_replayed_18efa08699bb7a10.orders","snapshot_id":5061860310939875271,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[7077709699083455044,5061860310939875271]}
+=== RUN   TestScenarioS6CommitErrors/transaction_conflict_replay
+    errors_test.go:110: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s6_tx_replay_18efa086d0b85a24.orders":912578584310345494},"snapshot_id":912578584310345494,"ever_on_main":true}
+    errors_test.go:110: reader [seed] {"table":"s6_tx_replay_18efa086d0b85a24.orders","snapshot_id":912578584310345494,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[912578584310345494]}
+    errors_test.go:111: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"s6_tx_replay_18efa086d0b85a24.orders":546219481529861441},"snapshot_id":546219481529861441}
+    errors_test.go:118: publisher exit 0: {"outcome":"published","run_id":"B","batch_seq":2,"snapshots":{"s6_tx_replay_18efa086d0b85a24.orders":546219481529861441},"snapshot_id":546219481529861441,"ever_on_main":true}
+    errors_test.go:120: SetProperties Transaction.Commit: <nil> <nil>
+    errors_test.go:125: Lakekeeper commit HTTP statuses: [409 200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_tx_replay_18efa086d0b85a24/tables/orders /catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_tx_replay_18efa086d0b85a24/tables/orders]
+    errors_test.go:126: reader [after transaction replay] {"table":"s6_tx_replay_18efa086d0b85a24.orders","snapshot_id":546219481529861441,"row_count":5,"batch_ids":["B"],"snapshot_count":2,"main_snapshot_log":[912578584310345494,546219481529861441]}
+=== RUN   TestScenarioS6CommitErrors/transaction_pinned_ReplaceBranch
+    errors_test.go:130: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s6_tx_pinned_18efa08739aac0f8.orders":5902681542228787109},"snapshot_id":5902681542228787109,"ever_on_main":true}
+    errors_test.go:130: reader [seed] {"table":"s6_tx_pinned_18efa08739aac0f8.orders","snapshot_id":5902681542228787109,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[5902681542228787109]}
+    errors_test.go:131: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s6_tx_pinned_18efa08739aac0f8.orders":8242486685731121955},"snapshot_id":8242486685731121955}
+    errors_test.go:131: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"s6_tx_pinned_18efa08739aac0f8.orders":5589543681572581834},"snapshot_id":5589543681572581834}
+    errors_test.go:138: publisher exit 0: {"outcome":"published","run_id":"B","batch_seq":2,"snapshots":{"s6_tx_pinned_18efa08739aac0f8.orders":5589543681572581834},"snapshot_id":5589543681572581834,"ever_on_main":true}
+    errors_test.go:140: commit returned *fmt.wrapErrors "transaction cannot be committed again: requirement no longer holds after refresh: requirement failed: branch \"main\" has changed: expected id 5902681542228787109, found 5589543681572581834"; is REST conflict=false, table conflict=true, unknown=false, EOF=false, deadline=false
+    errors_test.go:144: Lakekeeper commit HTTP statuses: [409], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s6_tx_pinned_18efa08739aac0f8/tables/orders]
+    errors_test.go:145: reader [after pinned transaction conflict] {"table":"s6_tx_pinned_18efa08739aac0f8.orders","snapshot_id":5589543681572581834,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[5902681542228787109,5589543681572581834]}
+--- PASS: TestScenarioS6CommitErrors (24.54s)
+    --- PASS: TestScenarioS6CommitErrors/409 (7.59s)
+    --- PASS: TestScenarioS6CommitErrors/raw/504 (1.21s)
+    --- PASS: TestScenarioS6CommitErrors/transaction/504 (1.22s)
+    --- PASS: TestScenarioS6CommitErrors/raw/closed (1.11s)
+    --- PASS: TestScenarioS6CommitErrors/transaction/closed (0.96s)
+    --- PASS: TestScenarioS6CommitErrors/raw/deadline (4.02s)
+    --- PASS: TestScenarioS6CommitErrors/transaction/deadline (4.13s)
+    --- PASS: TestScenarioS6CommitErrors/raw_keep-alive_replay (0.93s)
+    --- PASS: TestScenarioS6CommitErrors/transaction_conflict_replay (1.76s)
+    --- PASS: TestScenarioS6CommitErrors/transaction_pinned_ReplaceBranch (1.62s)
+=== RUN   TestScenarioRejectedCommit
+    errors_test.go:151: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"rejected_18efa08799e09614.orders":6980826116426128853},"snapshot_id":6980826116426128853,"ever_on_main":true}
+    errors_test.go:151: reader [seed] {"table":"rejected_18efa08799e09614.orders","snapshot_id":6980826116426128853,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[6980826116426128853]}
+    errors_test.go:152: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"rejected_18efa08799e09614.orders":605692939381014337},"snapshot_id":605692939381014337}
+    errors_test.go:154: publisher exit 1: {"outcome":"error","run_id":"A","batch_seq":1,"error":"BadRequest: proxy rejected the commit before forwarding"}
+    errors_test.go:156: Lakekeeper commit HTTP statuses: [], paths: []
+    errors_test.go:157: reader [definite rejection] {"table":"rejected_18efa08799e09614.orders","snapshot_id":6980826116426128853,"row_count":2,"batch_ids":["previous"],"snapshot_count":2,"main_snapshot_log":[6980826116426128853]}
+    errors_test.go:164: commit returned rest.errorResponse "BadRequest: proxy rejected the commit before forwarding"; is REST conflict=false, table conflict=false, unknown=false, EOF=false, deadline=false
+    errors_test.go:164: unwrap: *fmt.wrapErrors "REST error: bad request: commit rejected"
+    errors_test.go:168: Lakekeeper commit HTTP statuses: [], paths: []
+    errors_test.go:169: reader [definite rejection raw API] {"table":"rejected_18efa08799e09614.orders","snapshot_id":6980826116426128853,"row_count":2,"batch_ids":["previous"],"snapshot_count":2,"main_snapshot_log":[6980826116426128853]}
+--- PASS: TestScenarioRejectedCommit (1.16s)
+=== RUN   TestScenarioS7BoundGates
+    gates_test.go:77: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s7_18efa087df35bed8.orders":8541995240238669745},"snapshot_id":8541995240238669745,"ever_on_main":true}
+    gates_test.go:77: reader [seed] {"table":"s7_18efa087df35bed8.orders","snapshot_id":8541995240238669745,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[8541995240238669745]}
+    gates_test.go:82: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s7_18efa087df35bed8.orders":8696601950358057400},"snapshot_id":8696601950358057400}
+    gates_test.go:93: export: {"table":"s7_18efa087df35bed8.orders","table_uuid":"01a25b7d-828e-7485-ad85-a782f5cce093","run_id":"A","snapshot_id":8696601950358057400,"row_count":3,"parquet":{"path":"snapshot.parquet","sha256":"51e462ad8c026e2184c5912b51945b90e9b0459e06f6801c286a05e3a34175bf"}}
+    gates_test.go:93: real gates:
+        [0m15:48:08  Running with dbt=1.10.23
+        [0m15:48:08  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+        [0m15:48:09  Registered adapter: duckdb=1.11.1
+        [0m15:48:09  Unable to do partial parsing because saved manifest not found. Starting full parse.
+        [0m15:48:11  Found 1 model, 3 data tests, 514 macros
+        [0m15:48:11  
+        [0m15:48:11  Concurrency: 1 threads (target='local')
+        [0m15:48:11  
+        [0m15:48:11  1 of 3 START test amount_in_range .............................................. [RUN]
+        [0m15:48:12  1 of 3 PASS amount_in_range .................................................... [[32mPASS[0m in 0.12s]
+        [0m15:48:12  2 of 3 START test order_id_not_null ............................................ [RUN]
+        [0m15:48:12  2 of 3 PASS order_id_not_null .................................................. [[32mPASS[0m in 0.02s]
+        [0m15:48:12  3 of 3 START test order_id_unique .............................................. [RUN]
+        [0m15:48:12  3 of 3 PASS order_id_unique .................................................... [[32mPASS[0m in 0.05s]
+        [0m15:48:12  
+        [0m15:48:12  Finished running 3 data tests in 0 hours 0 minutes and 0.26 seconds (0.26s).
+        [0m15:48:12  
+        [0m15:48:12  [32mCompleted successfully[0m
+        [0m15:48:12  
+        [0m15:48:12  Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=3
+        dataprof pass (2 checks) on C:\dev\publish-barrier\out\tmp\TestScenarioS7BoundGates498343502\001\orders\snapshot.parquet
+    gates_test.go:82: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"s7_18efa087df35bed8.orders":6986100185488544727},"snapshot_id":6986100185488544727}
+    gates_test.go:87: publisher exit 8: {"outcome":"gate_unbound","run_id":"B","batch_seq":2,"snapshots":{"s7_18efa087df35bed8.orders":6986100185488544727},"snapshot_id":6986100185488544727,"ever_on_main":false,"error":"receipt belongs to a different run or table group"}
+    gates_test.go:79: reader [S7 foreign receipt] {"table":"s7_18efa087df35bed8.orders","snapshot_id":8541995240238669745,"row_count":2,"batch_ids":["previous"],"snapshot_count":3,"main_snapshot_log":[8541995240238669745]}
+    gates_test.go:87: publisher exit 8: {"outcome":"gate_unbound","run_id":"B","batch_seq":2,"snapshots":{"s7_18efa087df35bed8.orders":6986100185488544727},"snapshot_id":6986100185488544727,"ever_on_main":false,"error":"s7_18efa087df35bed8.orders: receipt does not match staged snapshot 6986100185488544727"}
+    gates_test.go:79: reader [S7 mismatched snapshot ID] {"table":"s7_18efa087df35bed8.orders","snapshot_id":8541995240238669745,"row_count":2,"batch_ids":["previous"],"snapshot_count":3,"main_snapshot_log":[8541995240238669745]}
+    gates_test.go:87: publisher exit 8: {"outcome":"gate_unbound","run_id":"A","batch_seq":1,"snapshots":{"s7_18efa087df35bed8.orders":8696601950358057400},"snapshot_id":8696601950358057400,"ever_on_main":false,"error":"s7_18efa087df35bed8.orders: orders/dataprof.json: SHA-256 mismatch"}
+    gates_test.go:79: reader [S7 tampered dataprof.json] {"table":"s7_18efa087df35bed8.orders","snapshot_id":8541995240238669745,"row_count":2,"batch_ids":["previous"],"snapshot_count":3,"main_snapshot_log":[8541995240238669745]}
+    gates_test.go:87: publisher exit 8: {"outcome":"gate_unbound","run_id":"A","batch_seq":1,"snapshots":{"s7_18efa087df35bed8.orders":8696601950358057400},"snapshot_id":8696601950358057400,"ever_on_main":false,"error":"s7_18efa087df35bed8.orders: orders/run_results.json: SHA-256 mismatch"}
+    gates_test.go:79: reader [S7 tampered run_results.json] {"table":"s7_18efa087df35bed8.orders","snapshot_id":8541995240238669745,"row_count":2,"batch_ids":["previous"],"snapshot_count":3,"main_snapshot_log":[8541995240238669745]}
+    gates_test.go:87: publisher exit 8: {"outcome":"gate_unbound","run_id":"A","batch_seq":1,"snapshots":{"s7_18efa087df35bed8.orders":8696601950358057400},"snapshot_id":8696601950358057400,"ever_on_main":false,"error":"s7_18efa087df35bed8.orders: Parquet SHA-256 mismatch"}
+    gates_test.go:79: reader [S7 tampered snapshot.parquet] {"table":"s7_18efa087df35bed8.orders","snapshot_id":8541995240238669745,"row_count":2,"batch_ids":["previous"],"snapshot_count":3,"main_snapshot_log":[8541995240238669745]}
+    gates_test.go:82: publisher exit 7: {"outcome":"staged","run_id":"bad-dataprof","batch_seq":3,"snapshots":{"s7_18efa087df35bed8.orders":1244018159317326783},"snapshot_id":1244018159317326783}
+    gates_test.go:127: export: {"table":"s7_18efa087df35bed8.orders","table_uuid":"01a25b7d-828e-7485-ad85-a782f5cce093","run_id":"bad-dataprof","snapshot_id":1244018159317326783,"row_count":1,"parquet":{"path":"snapshot.parquet","sha256":"0e479d26492da0cb28c4e6e652d272bc94fba181ffe28c3967627a6e12dc6d52"}}
+    gates_test.go:127: real gates:
+        [0m15:48:20  Running with dbt=1.10.23
+        [0m15:48:20  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+        [0m15:48:21  Registered adapter: duckdb=1.11.1
+        [0m15:48:21  Unable to do partial parsing because saved manifest not found. Starting full parse.
+        [0m15:48:23  Found 1 model, 3 data tests, 514 macros
+        [0m15:48:23  
+        [0m15:48:23  Concurrency: 1 threads (target='local')
+        [0m15:48:23  
+        [0m15:48:23  1 of 3 START test amount_in_range .............................................. [RUN]
+        [0m15:48:23  1 of 3 PASS amount_in_range .................................................... [[32mPASS[0m in 0.27s]
+        [0m15:48:23  2 of 3 START test order_id_not_null ............................................ [RUN]
+        [0m15:48:23  2 of 3 PASS order_id_not_null .................................................. [[32mPASS[0m in 0.02s]
+        [0m15:48:23  3 of 3 START test order_id_unique .............................................. [RUN]
+        [0m15:48:23  3 of 3 PASS order_id_unique .................................................... [[32mPASS[0m in 0.05s]
+        [0m15:48:23  
+        [0m15:48:23  Finished running 3 data tests in 0 hours 0 minutes and 0.43 seconds (0.43s).
+        [0m15:48:23  
+        [0m15:48:23  [32mCompleted successfully[0m
+        [0m15:48:23  
+        [0m15:48:23  Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=3
+        dataprof fail (2 checks) on C:\dev\publish-barrier\out\tmp\TestScenarioS7BoundGates498343502\002\orders\snapshot.parquet
+    gates_test.go:87: publisher exit 3: {"outcome":"gate_failed","run_id":"bad-dataprof","batch_seq":3,"snapshots":{"s7_18efa087df35bed8.orders":1244018159317326783},"snapshot_id":1244018159317326783,"ever_on_main":false}
+    gates_test.go:79: reader [S7 dataprof failed] {"table":"s7_18efa087df35bed8.orders","snapshot_id":8541995240238669745,"row_count":2,"batch_ids":["previous"],"snapshot_count":4,"main_snapshot_log":[8541995240238669745]}
+    gates_test.go:82: publisher exit 7: {"outcome":"staged","run_id":"bad-dbt","batch_seq":4,"snapshots":{"s7_18efa087df35bed8.orders":4880953530916411502},"snapshot_id":4880953530916411502}
+    gates_test.go:127: export: {"table":"s7_18efa087df35bed8.orders","table_uuid":"01a25b7d-828e-7485-ad85-a782f5cce093","run_id":"bad-dbt","snapshot_id":4880953530916411502,"row_count":3,"parquet":{"path":"snapshot.parquet","sha256":"de614ce4b8c3bb8f2c84137249271d3fcb1ef23a4bac38e31b1fa41c3d5482e7"}}
+    gates_test.go:127: real gates:
+        [0m15:48:45  Running with dbt=1.10.23
+        [0m15:48:45  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+        [0m15:48:45  Registered adapter: duckdb=1.11.1
+        [0m15:48:46  Unable to do partial parsing because saved manifest not found. Starting full parse.
+        [0m15:48:47  Found 1 model, 3 data tests, 514 macros
+        [0m15:48:47  
+        [0m15:48:47  Concurrency: 1 threads (target='local')
+        [0m15:48:47  
+        [0m15:48:47  1 of 3 START test amount_in_range .............................................. [RUN]
+        [0m15:48:47  1 of 3 FAIL 1 amount_in_range .................................................. [[31mFAIL 1[0m in 0.17s]
+        [0m15:48:47  2 of 3 START test order_id_not_null ............................................ [RUN]
+        [0m15:48:47  2 of 3 PASS order_id_not_null .................................................. [[32mPASS[0m in 0.02s]
+        [0m15:48:47  3 of 3 START test order_id_unique .............................................. [RUN]
+        [0m15:48:47  3 of 3 PASS order_id_unique .................................................... [[32mPASS[0m in 0.05s]
+        [0m15:48:47  
+        [0m15:48:47  Finished running 3 data tests in 0 hours 0 minutes and 0.30 seconds (0.30s).
+        [0m15:48:47  
+        [0m15:48:47  [31mCompleted with 1 error, 0 partial successes, and 0 warnings:[0m
+        [0m15:48:47  
+        [0m15:48:47  [31mFailure in test amount_in_range (tests\amount_in_range.sql)[0m
+        [0m15:48:47    Got 1 result, configured to fail if != 0
+        [0m15:48:47  
+        [0m15:48:47    compiled code at C:\dev\publish-barrier\out\tmp\publish-dbt-e5kulm41\target\compiled\publish_gate\tests\amount_in_range.sql
+        [0m15:48:47  
+        [0m15:48:47  Done. PASS=2 WARN=0 ERROR=1 SKIP=0 NO-OP=0 TOTAL=3
+        dataprof pass (2 checks) on C:\dev\publish-barrier\out\tmp\TestScenarioS7BoundGates498343502\003\orders\snapshot.parquet
+    gates_test.go:87: publisher exit 3: {"outcome":"gate_failed","run_id":"bad-dbt","batch_seq":4,"snapshots":{"s7_18efa087df35bed8.orders":4880953530916411502},"snapshot_id":4880953530916411502,"ever_on_main":false}
+    gates_test.go:79: reader [S7 dbt failed] {"table":"s7_18efa087df35bed8.orders","snapshot_id":8541995240238669745,"row_count":2,"batch_ids":["previous"],"snapshot_count":5,"main_snapshot_log":[8541995240238669745]}
+    gates_test.go:87: publisher exit 0: {"outcome":"published","run_id":"A","batch_seq":1,"snapshots":{"s7_18efa087df35bed8.orders":8696601950358057400},"snapshot_id":8696601950358057400,"ever_on_main":true}
+    gates_test.go:134: reader [S7 gates passed] {"table":"s7_18efa087df35bed8.orders","snapshot_id":8696601950358057400,"row_count":3,"batch_ids":["A"],"snapshot_count":5,"main_snapshot_log":[8541995240238669745,8696601950358057400]}
+    gates_test.go:135: catalog receipt s7_18efa087df35bed8.orders: {"snapshot_id":8696601950358057400,"batch_seq":1,"rows":3,"receipt_sha256":"884ac9341bcb329f3caf29afc6ff5eb6231a13ac9b53b3ed1d1f10aa6f29d2c1","evidence":{"table":"s7_18efa087df35bed8.orders","table_uuid":"01a25b7d-828e-7485-ad85-a782f5cce093","run_id":"A","snapshot_id":8696601950358057400,"row_count":3,"parquet":{"path":"orders/snapshot.parquet","sha256":"51e462ad8c026e2184c5912b51945b90e9b0459e06f6801c286a05e3a34175bf"},"dataprof":{"path":"orders/dataprof.json","sha256":"570e3b0cc851d39c2b8b52afcedda8f7d8e84f45217e8069ffbe5f51e7cb0861"},"dbt":{"path":"orders/run_results.json","sha256":"b1d777a9d65617b279f642509d784fcbb7a67aba98ebe57594783bffa7984d09"}}}
+--- PASS: TestScenarioS7BoundGates (47.61s)
+=== RUN   TestScenarioS8Multi
+=== RUN   TestScenarioS8Multi/bound_receipt
+    multi_test.go:58: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s8_bound_18efa092f52172b8.order_lines":2699205142804719360,"s8_bound_18efa092f52172b8.orders":627352963623568161},"ever_on_main":true}
+    multi_test.go:58: reader [pair seed] [{"table":"s8_bound_18efa092f52172b8.orders","snapshot_id":627352963623568161,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[627352963623568161]},{"table":"s8_bound_18efa092f52172b8.order_lines","snapshot_id":2699205142804719360,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[2699205142804719360]}]
+    multi_test.go:59: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s8_bound_18efa092f52172b8.order_lines":7066885771327016084,"s8_bound_18efa092f52172b8.orders":7319256727722969894}}
+    multi_test.go:60: export: {"table":"s8_bound_18efa092f52172b8.orders","table_uuid":"01a25b7e-3c72-7471-8ffb-06f518f68ef9","run_id":"A","snapshot_id":7319256727722969894,"row_count":3,"parquet":{"path":"snapshot.parquet","sha256":"51e462ad8c026e2184c5912b51945b90e9b0459e06f6801c286a05e3a34175bf"}}
+    multi_test.go:60: export: {"table":"s8_bound_18efa092f52172b8.order_lines","table_uuid":"01a25b7e-3d82-7169-a649-4c8e094a3051","run_id":"A","snapshot_id":7066885771327016084,"row_count":3,"parquet":{"path":"snapshot.parquet","sha256":"51e462ad8c026e2184c5912b51945b90e9b0459e06f6801c286a05e3a34175bf"}}
+    multi_test.go:60: real gates:
+        [0m15:48:55  Running with dbt=1.10.23
+        [0m15:48:55  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+        [0m15:48:56  Registered adapter: duckdb=1.11.1
+        [0m15:48:56  Unable to do partial parsing because saved manifest not found. Starting full parse.
+        [0m15:48:57  Found 1 model, 3 data tests, 514 macros
+        [0m15:48:57  
+        [0m15:48:57  Concurrency: 1 threads (target='local')
+        [0m15:48:57  
+        [0m15:48:57  1 of 3 START test amount_in_range .............................................. [RUN]
+        [0m15:48:57  1 of 3 PASS amount_in_range .................................................... [[32mPASS[0m in 0.13s]
+        [0m15:48:57  2 of 3 START test order_id_not_null ............................................ [RUN]
+        [0m15:48:57  2 of 3 PASS order_id_not_null .................................................. [[32mPASS[0m in 0.02s]
+        [0m15:48:57  3 of 3 START test order_id_unique .............................................. [RUN]
+        [0m15:48:57  3 of 3 PASS order_id_unique .................................................... [[32mPASS[0m in 0.04s]
+        [0m15:48:57  
+        [0m15:48:57  Finished running 3 data tests in 0 hours 0 minutes and 0.25 seconds (0.25s).
+        [0m15:48:58  
+        [0m15:48:58  [32mCompleted successfully[0m
+        [0m15:48:58  
+        [0m15:48:58  Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=3
+        [0m15:49:06  Running with dbt=1.10.23
+        [0m15:49:06  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+        [0m15:49:07  Registered adapter: duckdb=1.11.1
+        [0m15:49:07  Unable to do partial parsing because saved manifest not found. Starting full parse.
+        [0m15:49:24  Found 1 model, 3 data tests, 514 macros
+        [0m15:49:24  
+        [0m15:49:24  Concurrency: 1 threads (target='local')
+        [0m15:49:24  
+        [0m15:49:25  1 of 3 START test amount_in_range .............................................. [RUN]
+        [0m15:49:27  1 of 3 PASS amount_in_range .................................................... [[32mPASS[0m in 1.94s]
+        [0m15:49:27  2 of 3 START test order_id_not_null ............................................ [RUN]
+        [0m15:49:28  2 of 3 PASS order_id_not_null .................................................. [[32mPASS[0m in 0.45s]
+        [0m15:49:28  3 of 3 START test order_id_unique .............................................. [RUN]
+        [0m15:49:28  3 of 3 PASS order_id_unique .................................................... [[32mPASS[0m in 0.47s]
+        [0m15:49:28  
+        [0m15:49:28  Finished running 3 data tests in 0 hours 0 minutes and 4.23 seconds (4.23s).
+        [0m15:49:29  
+        [0m15:49:29  [32mCompleted successfully[0m
+        [0m15:49:29  
+        [0m15:49:29  Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=3
+        dataprof pass (2 checks) on C:\dev\publish-barrier\out\tmp\TestScenarioS8Multibound_receipt2894818543\001\orders\snapshot.parquet
+        dataprof pass (2 checks) on C:\dev\publish-barrier\out\tmp\TestScenarioS8Multibound_receipt2894818543\001\order_lines\snapshot.parquet
+    multi_test.go:61: publisher exit 0: {"outcome":"published","run_id":"A","batch_seq":1,"snapshots":{"s8_bound_18efa092f52172b8.order_lines":7066885771327016084,"s8_bound_18efa092f52172b8.orders":7319256727722969894},"ever_on_main":true}
+    multi_test.go:62: reader [S8 bound publish] [{"table":"s8_bound_18efa092f52172b8.orders","snapshot_id":7319256727722969894,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[627352963623568161,7319256727722969894]},{"table":"s8_bound_18efa092f52172b8.order_lines","snapshot_id":7066885771327016084,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[2699205142804719360,7066885771327016084]}]
+    multi_test.go:64: catalog receipt s8_bound_18efa092f52172b8.orders: {"snapshot_id":7319256727722969894,"batch_seq":1,"rows":3,"receipt_sha256":"4256fa582afd2752bf042165c939205a4b40a7c7babae505c57d811ee6e27b91","evidence":{"table":"s8_bound_18efa092f52172b8.orders","table_uuid":"01a25b7e-3c72-7471-8ffb-06f518f68ef9","run_id":"A","snapshot_id":7319256727722969894,"row_count":3,"parquet":{"path":"orders/snapshot.parquet","sha256":"51e462ad8c026e2184c5912b51945b90e9b0459e06f6801c286a05e3a34175bf"},"dataprof":{"path":"orders/dataprof.json","sha256":"570e3b0cc851d39c2b8b52afcedda8f7d8e84f45217e8069ffbe5f51e7cb0861"},"dbt":{"path":"orders/run_results.json","sha256":"5f17b8d2359dcc81b515e11fca40d7af9471ff06fb77c4cb998d243e4adb2b42"}}}
+    multi_test.go:64: catalog receipt s8_bound_18efa092f52172b8.order_lines: {"snapshot_id":7066885771327016084,"batch_seq":1,"rows":3,"receipt_sha256":"4256fa582afd2752bf042165c939205a4b40a7c7babae505c57d811ee6e27b91","evidence":{"table":"s8_bound_18efa092f52172b8.order_lines","table_uuid":"01a25b7e-3d82-7169-a649-4c8e094a3051","run_id":"A","snapshot_id":7066885771327016084,"row_count":3,"parquet":{"path":"order_lines/snapshot.parquet","sha256":"51e462ad8c026e2184c5912b51945b90e9b0459e06f6801c286a05e3a34175bf"},"dataprof":{"path":"order_lines/dataprof.json","sha256":"570e3b0cc851d39c2b8b52afcedda8f7d8e84f45217e8069ffbe5f51e7cb0861"},"dbt":{"path":"order_lines/run_results.json","sha256":"0980a71aa62e06127132f4d0b410976b463a6695d8e0fc024b246203be5426a4"}}}
+=== RUN   TestScenarioS8Multi/lost_ack_and_stale_arrival
+    multi_test.go:69: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s8_ack_18efa09cb40647f4.order_lines":6495248002032183266,"s8_ack_18efa09cb40647f4.orders":8007118995306003707},"ever_on_main":true}
+    multi_test.go:69: reader [pair seed] [{"table":"s8_ack_18efa09cb40647f4.orders","snapshot_id":8007118995306003707,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[8007118995306003707]},{"table":"s8_ack_18efa09cb40647f4.order_lines","snapshot_id":6495248002032183266,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[6495248002032183266]}]
+    multi_test.go:70: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s8_ack_18efa09cb40647f4.order_lines":2327460853919777845,"s8_ack_18efa09cb40647f4.orders":5862146778992839424}}
+    multi_test.go:71: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"s8_ack_18efa09cb40647f4.order_lines":7435581849189025092,"s8_ack_18efa09cb40647f4.orders":7529677355662242634}}
+    multi_test.go:73: publisher exit 6: {"outcome":"already_published","run_id":"B","batch_seq":2,"snapshots":{"s8_ack_18efa09cb40647f4.order_lines":7435581849189025092,"s8_ack_18efa09cb40647f4.orders":7529677355662242634},"ever_on_main":true}
+    multi_test.go:74: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/transactions/commit]
+    multi_test.go:75: reader [S8 recovered lost ack] [{"table":"s8_ack_18efa09cb40647f4.orders","snapshot_id":7529677355662242634,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[8007118995306003707,7529677355662242634]},{"table":"s8_ack_18efa09cb40647f4.order_lines","snapshot_id":7435581849189025092,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[6495248002032183266,7435581849189025092]}]
+    multi_test.go:76: publisher exit 2: {"outcome":"superseded","run_id":"A","batch_seq":1,"snapshots":{"s8_ack_18efa09cb40647f4.order_lines":2327460853919777845,"s8_ack_18efa09cb40647f4.orders":5862146778992839424},"ever_on_main":false}
+    multi_test.go:81: reader [S8 after stale arrival] [{"table":"s8_ack_18efa09cb40647f4.orders","snapshot_id":7529677355662242634,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[8007118995306003707,7529677355662242634]},{"table":"s8_ack_18efa09cb40647f4.order_lines","snapshot_id":7435581849189025092,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[6495248002032183266,7435581849189025092]}]
+=== RUN   TestScenarioS8Multi/crash_restart
+    multi_test.go:85: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s8_crash_18efa09db5db4a60.order_lines":6035569907395748534,"s8_crash_18efa09db5db4a60.orders":455779061337894020},"ever_on_main":true}
+    multi_test.go:85: reader [pair seed] [{"table":"s8_crash_18efa09db5db4a60.orders","snapshot_id":455779061337894020,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[455779061337894020]},{"table":"s8_crash_18efa09db5db4a60.order_lines","snapshot_id":6035569907395748534,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[6035569907395748534]}]
+    multi_test.go:86: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s8_crash_18efa09db5db4a60.order_lines":6899043616701240558,"s8_crash_18efa09db5db4a60.orders":6745022547645065618}}
+    multi_test.go:89: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/transactions/commit]
+    multi_test.go:90: reader [S8 before crash restart] [{"table":"s8_crash_18efa09db5db4a60.orders","snapshot_id":6745022547645065618,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[455779061337894020,6745022547645065618]},{"table":"s8_crash_18efa09db5db4a60.order_lines","snapshot_id":6899043616701240558,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[6035569907395748534,6899043616701240558]}]
+    multi_test.go:91: publisher exit 6: {"outcome":"already_published","run_id":"A","batch_seq":1,"snapshots":{"s8_crash_18efa09db5db4a60.order_lines":6899043616701240558,"s8_crash_18efa09db5db4a60.orders":6745022547645065618},"ever_on_main":true}
+    multi_test.go:92: reader [S8 after crash restart] [{"table":"s8_crash_18efa09db5db4a60.orders","snapshot_id":6745022547645065618,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[455779061337894020,6745022547645065618]},{"table":"s8_crash_18efa09db5db4a60.order_lines","snapshot_id":6899043616701240558,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[6035569907395748534,6899043616701240558]}]
+=== RUN   TestScenarioS8Multi/second_requirement_and_split_control
+=== RUN   TestScenarioS8Multi/second_requirement_and_split_control/atomic=true
+    multi_test.go:98: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s8_second_18efa09e589d7ae8.order_lines":5685005229383884815,"s8_second_18efa09e589d7ae8.orders":6268303816705068255},"ever_on_main":true}
+    multi_test.go:98: reader [pair seed] [{"table":"s8_second_18efa09e589d7ae8.orders","snapshot_id":6268303816705068255,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[6268303816705068255]},{"table":"s8_second_18efa09e589d7ae8.order_lines","snapshot_id":5685005229383884815,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[5685005229383884815]}]
+    multi_test.go:99: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s8_second_18efa09e589d7ae8.order_lines":7490036398200748069,"s8_second_18efa09e589d7ae8.orders":3158082239675955594}}
+    multi_test.go:100: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"s8_second_18efa09e589d7ae8.order_lines":6661200186081779000,"s8_second_18efa09e589d7ae8.orders":4136707029043613683}}
+    multi_test.go:114: multi publisher: {Outcome:superseded RunID:A BatchSeq:1 Snapshots:map[s8_second_18efa09e589d7ae8.order_lines:7490036398200748069 s8_second_18efa09e589d7ae8.orders:3158082239675955594] SnapshotID:<nil> EverOnMain:0x16ea10d8aae8 Error:}
+    multi_test.go:115: reader [S8 after second-table conflict, orders] {"table":"s8_second_18efa09e589d7ae8.orders","snapshot_id":6268303816705068255,"row_count":2,"batch_ids":["previous"],"snapshot_count":3,"main_snapshot_log":[6268303816705068255]}
+    multi_test.go:116: reader [S8 after second-table conflict, order_lines] {"table":"s8_second_18efa09e589d7ae8.order_lines","snapshot_id":6661200186081779000,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[5685005229383884815,6661200186081779000]}
+    multi_test.go:124: Lakekeeper commit HTTP statuses: [409], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/transactions/commit]
+    multi_test.go:136: group reader rejected unilateral visibility: publish group contains different batches
+=== RUN   TestScenarioS8Multi/second_requirement_and_split_control/atomic=false
+    multi_test.go:98: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s8_second_18efa09f4463e214.order_lines":9005706971864737433,"s8_second_18efa09f4463e214.orders":4884690588748326262},"ever_on_main":true}
+    multi_test.go:98: reader [pair seed] [{"table":"s8_second_18efa09f4463e214.orders","snapshot_id":4884690588748326262,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[4884690588748326262]},{"table":"s8_second_18efa09f4463e214.order_lines","snapshot_id":9005706971864737433,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[9005706971864737433]}]
+    multi_test.go:99: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s8_second_18efa09f4463e214.order_lines":7457230140612489519,"s8_second_18efa09f4463e214.orders":6102090685089888131}}
+    multi_test.go:100: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"s8_second_18efa09f4463e214.order_lines":7584296694728629877,"s8_second_18efa09f4463e214.orders":2829022247948289463}}
+    multi_test.go:114: multi publisher: {Outcome:error RunID:A BatchSeq:1 Snapshots:map[] SnapshotID:<nil> EverOnMain:<nil> Error:run was visible on only part of the publish group}
+    multi_test.go:115: reader [S8 after second-table conflict, orders] {"table":"s8_second_18efa09f4463e214.orders","snapshot_id":6102090685089888131,"row_count":3,"batch_ids":["A"],"snapshot_count":3,"main_snapshot_log":[4884690588748326262,6102090685089888131]}
+    multi_test.go:116: reader [S8 after second-table conflict, order_lines] {"table":"s8_second_18efa09f4463e214.order_lines","snapshot_id":7584296694728629877,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[9005706971864737433,7584296694728629877]}
+    multi_test.go:120: Lakekeeper commit HTTP statuses: [200 409], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s8_second_18efa09f4463e214/tables/orders /catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s8_second_18efa09f4463e214/tables/order_lines]
+    multi_test.go:121: control failed the full publisher's scenario as expected: reader = {Table:s8_second_18efa09f4463e214.orders SnapshotID:0x16ea106ff6e8 RowCount:3 BatchIDs:[A] SnapshotCount:3 MainLog:[4884690588748326262 6102090685089888131]}, want snapshot 4884690588748326262, rows 2, batch "previous", 3 snapshots and main log [4884690588748326262]
+    multi_test.go:136: group reader rejected unilateral visibility: publish group contains different batches
+=== RUN   TestScenarioS8Multi/multi_400_classification
+    multi_test.go:142: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s8_reject_18efa0a0556c67d8.order_lines":8411683558558260987,"s8_reject_18efa0a0556c67d8.orders":3937411445208164143},"ever_on_main":true}
+    multi_test.go:142: reader [pair seed] [{"table":"s8_reject_18efa0a0556c67d8.orders","snapshot_id":3937411445208164143,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[3937411445208164143]},{"table":"s8_reject_18efa0a0556c67d8.order_lines","snapshot_id":8411683558558260987,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[8411683558558260987]}]
+    multi_test.go:143: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s8_reject_18efa0a0556c67d8.order_lines":2544017874476269466,"s8_reject_18efa0a0556c67d8.orders":1460434118719796577}}
+    multi_test.go:164: commit returned rest.errorResponse "BadRequest: proxy rejected the commit before forwarding"; is REST conflict=false, table conflict=false, unknown=false, EOF=false, deadline=false
+    multi_test.go:164: unwrap: *fmt.wrapError "REST error: bad request"
+    multi_test.go:164: unwrap: *errors.errorString "REST error"
+    multi_test.go:168: Lakekeeper commit HTTP statuses: [], paths: []
+    multi_test.go:169: reader [S8 multi 400 before forwarding] [{"table":"s8_reject_18efa0a0556c67d8.orders","snapshot_id":3937411445208164143,"row_count":2,"batch_ids":["previous"],"snapshot_count":2,"main_snapshot_log":[3937411445208164143]},{"table":"s8_reject_18efa0a0556c67d8.order_lines","snapshot_id":8411683558558260987,"row_count":2,"batch_ids":["previous"],"snapshot_count":2,"main_snapshot_log":[8411683558558260987]}]
+    multi_test.go:173: publisher exit 0: {"outcome":"published","run_id":"A","batch_seq":1,"snapshots":{"s8_reject_18efa0a0556c67d8.order_lines":2544017874476269466,"s8_reject_18efa0a0556c67d8.orders":1460434118719796577},"ever_on_main":true}
+    multi_test.go:174: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/transactions/commit]
+    multi_test.go:175: reader [S8 after reconciling unclassified 400] [{"table":"s8_reject_18efa0a0556c67d8.orders","snapshot_id":1460434118719796577,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[3937411445208164143,1460434118719796577]},{"table":"s8_reject_18efa0a0556c67d8.order_lines","snapshot_id":2544017874476269466,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[8411683558558260987,2544017874476269466]}]
+--- PASS: TestScenarioS8Multi (61.47s)
+    --- PASS: TestScenarioS8Multi/bound_receipt (41.86s)
+    --- PASS: TestScenarioS8Multi/lost_ack_and_stale_arrival (4.33s)
+    --- PASS: TestScenarioS8Multi/crash_restart (2.73s)
+    --- PASS: TestScenarioS8Multi/second_requirement_and_split_control (8.54s)
+        --- PASS: TestScenarioS8Multi/second_requirement_and_split_control/atomic=true (3.96s)
+        --- PASS: TestScenarioS8Multi/second_requirement_and_split_control/atomic=false (4.58s)
+    --- PASS: TestScenarioS8Multi/multi_400_classification (4.02s)
+=== RUN   TestScenarioRetention
+=== RUN   TestScenarioRetention/lost_ack
+=== RUN   TestScenarioRetention/lost_ack/durable
+    retention_test.go:47: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"retention_lost_ack_durable_18efa0a14502bb58.orders":5364923151961808731},"snapshot_id":5364923151961808731,"ever_on_main":true}
+    retention_test.go:47: reader [seed] {"table":"retention_lost_ack_durable_18efa0a14502bb58.orders","snapshot_id":5364923151961808731,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[5364923151961808731]}
+    retention_test.go:48: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"retention_lost_ack_durable_18efa0a14502bb58.orders":518209063564869367},"snapshot_id":518209063564869367}
+    retention_test.go:49: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"retention_lost_ack_durable_18efa0a14502bb58.orders":9004990053368286731},"snapshot_id":9004990053368286731}
+    retention_test.go:51: publisher exit 0: {"outcome":"published","run_id":"B","batch_seq":2,"snapshots":{"retention_lost_ack_durable_18efa0a14502bb58.orders":9004990053368286731},"snapshot_id":9004990053368286731,"ever_on_main":true}
+    retention_test.go:60: publisher exit 2: {"outcome":"superseded","run_id":"A","batch_seq":1,"snapshots":{"retention_lost_ack_durable_18efa0a14502bb58.orders":518209063564869367},"snapshot_id":518209063564869367,"ever_on_main":true}
+    retention_test.go:61: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/retention_lost_ack_durable_18efa0a14502bb58/tables/orders]
+    retention_test.go:69: reader [retention: recovered after expiry] {"table":"retention_lost_ack_durable_18efa0a14502bb58.orders","snapshot_id":9004990053368286731,"row_count":5,"batch_ids":["B"],"snapshot_count":1,"main_snapshot_log":[9004990053368286731]}
+    retention_test.go:85: publisher exit 2: {"outcome":"superseded","run_id":"A","batch_seq":1,"snapshots":{"retention_lost_ack_durable_18efa0a14502bb58.orders":518209063564869367},"snapshot_id":518209063564869367,"ever_on_main":true}
+    retention_test.go:99: publisher exit 2: {"outcome":"superseded","run_id":"older-never-published","batch_seq":0,"ever_on_main":false}
+    retention_test.go:104: reader [retention: after older repeats] {"table":"retention_lost_ack_durable_18efa0a14502bb58.orders","snapshot_id":9004990053368286731,"row_count":5,"batch_ids":["B"],"snapshot_count":1,"main_snapshot_log":[9004990053368286731]}
+=== RUN   TestScenarioRetention/lost_ack/control
+    retention_test.go:47: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"retention_lost_ack_control_18efa0a27fa25510.orders":8474505519359297758},"snapshot_id":8474505519359297758,"ever_on_main":true}
+    retention_test.go:47: reader [seed] {"table":"retention_lost_ack_control_18efa0a27fa25510.orders","snapshot_id":8474505519359297758,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[8474505519359297758]}
+    retention_test.go:48: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"retention_lost_ack_control_18efa0a27fa25510.orders":7658987641498374485},"snapshot_id":7658987641498374485}
+    retention_test.go:49: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"retention_lost_ack_control_18efa0a27fa25510.orders":4237426146694889243},"snapshot_id":4237426146694889243}
+    retention_test.go:51: publisher exit 0: {"outcome":"published","run_id":"B","batch_seq":2,"snapshots":{"retention_lost_ack_control_18efa0a27fa25510.orders":4237426146694889243},"snapshot_id":4237426146694889243,"ever_on_main":true}
+    retention_test.go:60: publisher exit 2: {"outcome":"superseded","run_id":"A","batch_seq":1,"snapshots":{"retention_lost_ack_control_18efa0a27fa25510.orders":7658987641498374485},"snapshot_id":7658987641498374485,"ever_on_main":false}
+    retention_test.go:61: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/retention_lost_ack_control_18efa0a27fa25510/tables/orders]
+    retention_test.go:69: reader [retention: recovered after expiry] {"table":"retention_lost_ack_control_18efa0a27fa25510.orders","snapshot_id":4237426146694889243,"row_count":5,"batch_ids":["B"],"snapshot_count":1,"main_snapshot_log":[4237426146694889243]}
+    retention_test.go:85: publisher exit 2: {"outcome":"superseded","run_id":"A","batch_seq":1,"ever_on_main":false}
+    retention_test.go:92: control failed the full publisher's scenario as expected: recovery lost publication history for 7658987641498374485: {Outcome:superseded RunID:A BatchSeq:1 Snapshots:map[retention_lost_ack_control_18efa0a27fa25510.orders:7658987641498374485] SnapshotID:0x16ea10ab4098 EverOnMain:0x16ea10ab40b0 Error:}
+    retention_test.go:92: control failed the full publisher's scenario as expected: recovery lost publication history for 7658987641498374485: {Outcome:superseded RunID:A BatchSeq:1 Snapshots:map[] SnapshotID:<nil> EverOnMain:0x16ea10b9d638 Error:}
+    retention_test.go:99: publisher exit 2: {"outcome":"superseded","run_id":"older-never-published","batch_seq":0,"ever_on_main":false}
+    retention_test.go:104: reader [retention: after older repeats] {"table":"retention_lost_ack_control_18efa0a27fa25510.orders","snapshot_id":4237426146694889243,"row_count":5,"batch_ids":["B"],"snapshot_count":1,"main_snapshot_log":[4237426146694889243]}
+=== RUN   TestScenarioRetention/crash
+=== RUN   TestScenarioRetention/crash/durable
+    retention_test.go:47: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"retention_crash_durable_18efa0a47f6aaa50.orders":1185547282452893034},"snapshot_id":1185547282452893034,"ever_on_main":true}
+    retention_test.go:47: reader [seed] {"table":"retention_crash_durable_18efa0a47f6aaa50.orders","snapshot_id":1185547282452893034,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[1185547282452893034]}
+    retention_test.go:48: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"retention_crash_durable_18efa0a47f6aaa50.orders":8015035872532160551},"snapshot_id":8015035872532160551}
+    retention_test.go:49: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"retention_crash_durable_18efa0a47f6aaa50.orders":7232265114859866547},"snapshot_id":7232265114859866547}
+    retention_test.go:65: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/retention_crash_durable_18efa0a47f6aaa50/tables/orders]
+    retention_test.go:51: publisher exit 0: {"outcome":"published","run_id":"B","batch_seq":2,"snapshots":{"retention_crash_durable_18efa0a47f6aaa50.orders":7232265114859866547},"snapshot_id":7232265114859866547,"ever_on_main":true}
+    retention_test.go:67: publisher exit 2: {"outcome":"superseded","run_id":"A","batch_seq":1,"snapshots":{"retention_crash_durable_18efa0a47f6aaa50.orders":8015035872532160551},"snapshot_id":8015035872532160551,"ever_on_main":true}
+    retention_test.go:69: reader [retention: recovered after expiry] {"table":"retention_crash_durable_18efa0a47f6aaa50.orders","snapshot_id":7232265114859866547,"row_count":5,"batch_ids":["B"],"snapshot_count":1,"main_snapshot_log":[7232265114859866547]}
+    retention_test.go:85: publisher exit 2: {"outcome":"superseded","run_id":"A","batch_seq":1,"snapshots":{"retention_crash_durable_18efa0a47f6aaa50.orders":8015035872532160551},"snapshot_id":8015035872532160551,"ever_on_main":true}
+    retention_test.go:99: publisher exit 2: {"outcome":"superseded","run_id":"older-never-published","batch_seq":0,"ever_on_main":false}
+    retention_test.go:104: reader [retention: after older repeats] {"table":"retention_crash_durable_18efa0a47f6aaa50.orders","snapshot_id":7232265114859866547,"row_count":5,"batch_ids":["B"],"snapshot_count":1,"main_snapshot_log":[7232265114859866547]}
+=== RUN   TestScenarioRetention/crash/control
+    retention_test.go:47: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"retention_crash_control_18efa0a616e05938.orders":8551027339180535583},"snapshot_id":8551027339180535583,"ever_on_main":true}
+    retention_test.go:47: reader [seed] {"table":"retention_crash_control_18efa0a616e05938.orders","snapshot_id":8551027339180535583,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[8551027339180535583]}
+    retention_test.go:48: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"retention_crash_control_18efa0a616e05938.orders":876865578044767356},"snapshot_id":876865578044767356}
+    retention_test.go:49: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"retention_crash_control_18efa0a616e05938.orders":2838216102873512386},"snapshot_id":2838216102873512386}
+    retention_test.go:65: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/retention_crash_control_18efa0a616e05938/tables/orders]
+    retention_test.go:51: publisher exit 0: {"outcome":"published","run_id":"B","batch_seq":2,"snapshots":{"retention_crash_control_18efa0a616e05938.orders":2838216102873512386},"snapshot_id":2838216102873512386,"ever_on_main":true}
+    retention_test.go:67: publisher exit 2: {"outcome":"superseded","run_id":"A","batch_seq":1,"ever_on_main":false}
+    retention_test.go:69: reader [retention: recovered after expiry] {"table":"retention_crash_control_18efa0a616e05938.orders","snapshot_id":2838216102873512386,"row_count":5,"batch_ids":["B"],"snapshot_count":1,"main_snapshot_log":[2838216102873512386]}
+    retention_test.go:85: publisher exit 2: {"outcome":"superseded","run_id":"A","batch_seq":1,"ever_on_main":false}
+    retention_test.go:92: control failed the full publisher's scenario as expected: recovery lost publication history for 876865578044767356: {Outcome:superseded RunID:A BatchSeq:1 Snapshots:map[] SnapshotID:<nil> EverOnMain:0x16ea1060f25a Error:}
+    retention_test.go:92: control failed the full publisher's scenario as expected: recovery lost publication history for 876865578044767356: {Outcome:superseded RunID:A BatchSeq:1 Snapshots:map[] SnapshotID:<nil> EverOnMain:0x16ea1057bc6a Error:}
+    retention_test.go:99: publisher exit 2: {"outcome":"superseded","run_id":"older-never-published","batch_seq":0,"ever_on_main":false}
+    retention_test.go:104: reader [retention: after older repeats] {"table":"retention_crash_control_18efa0a616e05938.orders","snapshot_id":2838216102873512386,"row_count":5,"batch_ids":["B"],"snapshot_count":1,"main_snapshot_log":[2838216102873512386]}
+--- PASS: TestScenarioRetention (25.46s)
+    --- PASS: TestScenarioRetention/lost_ack (13.87s)
+        --- PASS: TestScenarioRetention/lost_ack/durable (5.28s)
+        --- PASS: TestScenarioRetention/lost_ack/control (8.58s)
+    --- PASS: TestScenarioRetention/crash (11.59s)
+        --- PASS: TestScenarioRetention/crash/durable (6.83s)
+        --- PASS: TestScenarioRetention/crash/control (4.76s)
+=== RUN   TestScenarioS1Gate
+    scenario_test.go:215: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s1_18efa0a731fb37a0.orders":4943479381657957225},"snapshot_id":4943479381657957225,"ever_on_main":true}
+    scenario_test.go:215: reader [seed] {"table":"s1_18efa0a731fb37a0.orders","snapshot_id":4943479381657957225,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[4943479381657957225]}
+    scenario_test.go:226: publisher exit 4: {"outcome":"gate_inconclusive","run_id":"A","batch_seq":1,"snapshots":{"s1_18efa0a731fb37a0.orders":4118327094021717367},"snapshot_id":4118327094021717367}
+    scenario_test.go:227: reader [inconclusive] {"table":"s1_18efa0a731fb37a0.orders","snapshot_id":4943479381657957225,"row_count":2,"batch_ids":["previous"],"snapshot_count":2,"main_snapshot_log":[4943479381657957225]}
+    scenario_test.go:226: publisher exit 3: {"outcome":"gate_failed","run_id":"A","batch_seq":1,"snapshots":{"s1_18efa0a731fb37a0.orders":4118327094021717367},"snapshot_id":4118327094021717367}
+    scenario_test.go:227: reader [dataprof fail] {"table":"s1_18efa0a731fb37a0.orders","snapshot_id":4943479381657957225,"row_count":2,"batch_ids":["previous"],"snapshot_count":2,"main_snapshot_log":[4943479381657957225]}
+    scenario_test.go:226: publisher exit 3: {"outcome":"gate_failed","run_id":"A","batch_seq":1,"snapshots":{"s1_18efa0a731fb37a0.orders":4118327094021717367},"snapshot_id":4118327094021717367}
+    scenario_test.go:227: reader [dbt fail] {"table":"s1_18efa0a731fb37a0.orders","snapshot_id":4943479381657957225,"row_count":2,"batch_ids":["previous"],"snapshot_count":2,"main_snapshot_log":[4943479381657957225]}
+--- PASS: TestScenarioS1Gate (3.92s)
+=== RUN   TestScenarioS2LostAcknowledgement
+=== RUN   TestScenarioS2LostAcknowledgement/504
+    scenario_test.go:257: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s2_504_18efa0a81b9780e4.orders":3085500255620394781},"snapshot_id":3085500255620394781,"ever_on_main":true}
+    scenario_test.go:257: reader [seed] {"table":"s2_504_18efa0a81b9780e4.orders","snapshot_id":3085500255620394781,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[3085500255620394781]}
+    scenario_test.go:257: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s2_504_18efa0a81b9780e4.orders":166618405622632658},"snapshot_id":166618405622632658}
+    scenario_test.go:257: reader [after staging] {"table":"s2_504_18efa0a81b9780e4.orders","snapshot_id":3085500255620394781,"row_count":2,"batch_ids":["previous"],"snapshot_count":2,"main_snapshot_log":[3085500255620394781]}
+    scenario_test.go:257: publisher exit 6: {"outcome":"already_published","run_id":"A","batch_seq":1,"snapshots":{"s2_504_18efa0a81b9780e4.orders":166618405622632658},"snapshot_id":166618405622632658,"ever_on_main":true}
+    scenario_test.go:257: reader [after lost acknowledgement] {"table":"s2_504_18efa0a81b9780e4.orders","snapshot_id":166618405622632658,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[3085500255620394781,166618405622632658]}
+    scenario_test.go:257: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s2_504_18efa0a81b9780e4/tables/orders]
+=== RUN   TestScenarioS2LostAcknowledgement/closed
+    scenario_test.go:260: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s2_closed_18efa0a93323d7fc.orders":1233791742243266549},"snapshot_id":1233791742243266549,"ever_on_main":true}
+    scenario_test.go:260: reader [seed] {"table":"s2_closed_18efa0a93323d7fc.orders","snapshot_id":1233791742243266549,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[1233791742243266549]}
+    scenario_test.go:260: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s2_closed_18efa0a93323d7fc.orders":590107244552393160},"snapshot_id":590107244552393160}
+    scenario_test.go:260: reader [after staging] {"table":"s2_closed_18efa0a93323d7fc.orders","snapshot_id":1233791742243266549,"row_count":2,"batch_ids":["previous"],"snapshot_count":2,"main_snapshot_log":[1233791742243266549]}
+    scenario_test.go:260: publisher exit 6: {"outcome":"already_published","run_id":"A","batch_seq":1,"snapshots":{"s2_closed_18efa0a93323d7fc.orders":590107244552393160},"snapshot_id":590107244552393160,"ever_on_main":true}
+    scenario_test.go:260: reader [after lost acknowledgement] {"table":"s2_closed_18efa0a93323d7fc.orders","snapshot_id":590107244552393160,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[1233791742243266549,590107244552393160]}
+    scenario_test.go:260: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s2_closed_18efa0a93323d7fc/tables/orders]
+=== RUN   TestScenarioS2LostAcknowledgement/commit_deadline
+    scenario_test.go:264: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s2_deadline_18efa0aa1ef7490c.orders":1910698972188805942},"snapshot_id":1910698972188805942,"ever_on_main":true}
+    scenario_test.go:264: reader [seed] {"table":"s2_deadline_18efa0aa1ef7490c.orders","snapshot_id":1910698972188805942,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[1910698972188805942]}
+    scenario_test.go:265: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s2_deadline_18efa0aa1ef7490c.orders":5761245753146655913},"snapshot_id":5761245753146655913}
+    scenario_test.go:273: publisher after deadline: already_published
+    scenario_test.go:274: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s2_deadline_18efa0aa1ef7490c/tables/orders]
+    scenario_test.go:275: reader [after publish deadline] {"table":"s2_deadline_18efa0aa1ef7490c.orders","snapshot_id":5761245753146655913,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[1910698972188805942,5761245753146655913]}
+=== RUN   TestScenarioS2LostAcknowledgement/504_before_forwarding
+    scenario_test.go:279: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s2_before_18efa0ab852c53d8.orders":8030464064802643628},"snapshot_id":8030464064802643628,"ever_on_main":true}
+    scenario_test.go:279: reader [seed] {"table":"s2_before_18efa0ab852c53d8.orders","snapshot_id":8030464064802643628,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[8030464064802643628]}
+    scenario_test.go:280: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s2_before_18efa0ab852c53d8.orders":648225471516444051},"snapshot_id":648225471516444051}
+    scenario_test.go:282: publisher exit 0: {"outcome":"published","run_id":"A","batch_seq":1,"snapshots":{"s2_before_18efa0ab852c53d8.orders":648225471516444051},"snapshot_id":648225471516444051,"ever_on_main":true}
+    scenario_test.go:283: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s2_before_18efa0ab852c53d8/tables/orders]
+    scenario_test.go:290: reader [after retry of unforwarded commit] {"table":"s2_before_18efa0ab852c53d8.orders","snapshot_id":648225471516444051,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[8030464064802643628,648225471516444051]}
+=== RUN   TestScenarioS2LostAcknowledgement/newer_publish_before_reload
+    scenario_test.go:294: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s2_history_18efa0ac21996364.orders":878503733807562727},"snapshot_id":878503733807562727,"ever_on_main":true}
+    scenario_test.go:294: reader [seed] {"table":"s2_history_18efa0ac21996364.orders","snapshot_id":878503733807562727,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[878503733807562727]}
+    scenario_test.go:295: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s2_history_18efa0ac21996364.orders":8798259647107068912},"snapshot_id":8798259647107068912}
+    scenario_test.go:295: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"s2_history_18efa0ac21996364.orders":3262928176351348139},"snapshot_id":3262928176351348139}
+    scenario_test.go:304: publisher exit 2: {"outcome":"superseded","run_id":"A","batch_seq":1,"snapshots":{"s2_history_18efa0ac21996364.orders":8798259647107068912},"snapshot_id":8798259647107068912,"ever_on_main":true}
+    scenario_test.go:309: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s2_history_18efa0ac21996364/tables/orders]
+    scenario_test.go:310: reader [after B overtook unacknowledged A] {"table":"s2_history_18efa0ac21996364.orders","snapshot_id":3262928176351348139,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[878503733807562727,8798259647107068912,3262928176351348139]}
+--- PASS: TestScenarioS2LostAcknowledgement (19.77s)
+    --- PASS: TestScenarioS2LostAcknowledgement/504 (4.69s)
+    --- PASS: TestScenarioS2LostAcknowledgement/closed (3.95s)
+    --- PASS: TestScenarioS2LostAcknowledgement/commit_deadline (6.01s)
+    --- PASS: TestScenarioS2LostAcknowledgement/504_before_forwarding (2.63s)
+    --- PASS: TestScenarioS2LostAcknowledgement/newer_publish_before_reload (2.49s)
+=== RUN   TestScenarioS3Crash
+    scenario_test.go:316: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s3_18efa0acb6570858.orders":4778657034776303715},"snapshot_id":4778657034776303715,"ever_on_main":true}
+    scenario_test.go:316: reader [seed] {"table":"s3_18efa0acb6570858.orders","snapshot_id":4778657034776303715,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[4778657034776303715]}
+    scenario_test.go:317: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s3_18efa0acb6570858.orders":7836369917459048978},"snapshot_id":7836369917459048978}
+    scenario_test.go:320: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s3_18efa0acb6570858/tables/orders]
+    scenario_test.go:321: reader [after kill, before restart] {"table":"s3_18efa0acb6570858.orders","snapshot_id":7836369917459048978,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[4778657034776303715,7836369917459048978]}
+    scenario_test.go:323: publisher exit 6: {"outcome":"already_published","run_id":"A","batch_seq":1,"snapshots":{"s3_18efa0acb6570858.orders":7836369917459048978},"snapshot_id":7836369917459048978,"ever_on_main":true}
+    scenario_test.go:324: reader [after restart] {"table":"s3_18efa0acb6570858.orders","snapshot_id":7836369917459048978,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[4778657034776303715,7836369917459048978]}
+--- PASS: TestScenarioS3Crash (2.54s)
+=== RUN   TestScenarioS4ReverseOrder
+=== RUN   TestScenarioS4ReverseOrder/B_then_A
+    scenario_test.go:421: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s4_ordered_18efa0ad4dce2284.orders":6917047993272178286},"snapshot_id":6917047993272178286,"ever_on_main":true}
+    scenario_test.go:421: reader [seed] {"table":"s4_ordered_18efa0ad4dce2284.orders","snapshot_id":6917047993272178286,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[6917047993272178286]}
+    scenario_test.go:421: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s4_ordered_18efa0ad4dce2284.orders":1031395548588543436},"snapshot_id":1031395548588543436}
+    scenario_test.go:421: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"s4_ordered_18efa0ad4dce2284.orders":7190395063324698204},"snapshot_id":7190395063324698204}
+    scenario_test.go:421: reader [after staging A and B] {"table":"s4_ordered_18efa0ad4dce2284.orders","snapshot_id":6917047993272178286,"row_count":2,"batch_ids":["previous"],"snapshot_count":3,"main_snapshot_log":[6917047993272178286]}
+    scenario_test.go:421: publisher exit 0: {"outcome":"published","run_id":"B","batch_seq":2,"snapshots":{"s4_ordered_18efa0ad4dce2284.orders":7190395063324698204},"snapshot_id":7190395063324698204,"ever_on_main":true}
+    scenario_test.go:421: reader [B published] {"table":"s4_ordered_18efa0ad4dce2284.orders","snapshot_id":7190395063324698204,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[6917047993272178286,7190395063324698204]}
+    scenario_test.go:421: publisher exit 2: {"outcome":"superseded","run_id":"A","batch_seq":1,"snapshots":{"s4_ordered_18efa0ad4dce2284.orders":1031395548588543436},"snapshot_id":1031395548588543436,"ever_on_main":false}
+    scenario_test.go:421: reader [after A attempted] {"table":"s4_ordered_18efa0ad4dce2284.orders","snapshot_id":7190395063324698204,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[6917047993272178286,7190395063324698204]}
+=== RUN   TestScenarioS4ReverseOrder/race_with_409
+    scenario_test.go:424: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s4_race_18efa0addc5b5a30.orders":8081705881995106696},"snapshot_id":8081705881995106696,"ever_on_main":true}
+    scenario_test.go:424: reader [seed] {"table":"s4_race_18efa0addc5b5a30.orders","snapshot_id":8081705881995106696,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[8081705881995106696]}
+    scenario_test.go:424: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s4_race_18efa0addc5b5a30.orders":8382848081761706528},"snapshot_id":8382848081761706528}
+    scenario_test.go:424: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"s4_race_18efa0addc5b5a30.orders":8921965715992278960},"snapshot_id":8921965715992278960}
+    scenario_test.go:424: reader [after staging A and B] {"table":"s4_race_18efa0addc5b5a30.orders","snapshot_id":8081705881995106696,"row_count":2,"batch_ids":["previous"],"snapshot_count":3,"main_snapshot_log":[8081705881995106696]}
+    scenario_test.go:384: publisher exit 0: {"outcome":"published","run_id":"B","batch_seq":2,"snapshots":{"s4_race_18efa0addc5b5a30.orders":8921965715992278960},"snapshot_id":8921965715992278960,"ever_on_main":true}
+    scenario_test.go:384: reader [B published] {"table":"s4_race_18efa0addc5b5a30.orders","snapshot_id":8921965715992278960,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[8081705881995106696,8921965715992278960]}
+    scenario_test.go:424: publisher A after race: {"outcome":"superseded","run_id":"A","batch_seq":1,"snapshots":{"s4_race_18efa0addc5b5a30.orders":8382848081761706528},"snapshot_id":8382848081761706528,"ever_on_main":false}
+    scenario_test.go:424: Lakekeeper commit HTTP statuses: [409], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s4_race_18efa0addc5b5a30/tables/orders]
+    scenario_test.go:424: reader [after A attempted] {"table":"s4_race_18efa0addc5b5a30.orders","snapshot_id":8921965715992278960,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[8081705881995106696,8921965715992278960]}
+=== RUN   TestScenarioS4ReverseOrder/published_before_supersession
+    scenario_test.go:428: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s4_history_18efa0ae5a5eaa90.orders":185690231866593213},"snapshot_id":185690231866593213,"ever_on_main":true}
+    scenario_test.go:428: reader [seed] {"table":"s4_history_18efa0ae5a5eaa90.orders","snapshot_id":185690231866593213,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[185690231866593213]}
+    scenario_test.go:429: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s4_history_18efa0ae5a5eaa90.orders":7603760486502246099},"snapshot_id":7603760486502246099}
+    scenario_test.go:429: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"s4_history_18efa0ae5a5eaa90.orders":3574487282017362251},"snapshot_id":3574487282017362251}
+    scenario_test.go:430: publisher exit 0: {"outcome":"published","run_id":"A","batch_seq":1,"snapshots":{"s4_history_18efa0ae5a5eaa90.orders":7603760486502246099},"snapshot_id":7603760486502246099,"ever_on_main":true}
+    scenario_test.go:431: publisher exit 0: {"outcome":"published","run_id":"B","batch_seq":2,"snapshots":{"s4_history_18efa0ae5a5eaa90.orders":3574487282017362251},"snapshot_id":3574487282017362251,"ever_on_main":true}
+    scenario_test.go:432: reader [B after A] {"table":"s4_history_18efa0ae5a5eaa90.orders","snapshot_id":3574487282017362251,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[185690231866593213,7603760486502246099,3574487282017362251]}
+    scenario_test.go:434: publisher exit 2: {"outcome":"superseded","run_id":"A","batch_seq":1,"snapshots":{"s4_history_18efa0ae5a5eaa90.orders":7603760486502246099},"snapshot_id":7603760486502246099,"ever_on_main":true}
+    scenario_test.go:439: reader [after A repeated] {"table":"s4_history_18efa0ae5a5eaa90.orders","snapshot_id":3574487282017362251,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[185690231866593213,7603760486502246099,3574487282017362251]}
+--- PASS: TestScenarioS4ReverseOrder (6.86s)
+    --- PASS: TestScenarioS4ReverseOrder/B_then_A (2.38s)
+    --- PASS: TestScenarioS4ReverseOrder/race_with_409 (2.13s)
+    --- PASS: TestScenarioS4ReverseOrder/published_before_supersession (2.35s)
+=== RUN   TestScenarioS5Controls
+=== RUN   TestScenarioS5Controls/no_main_requirement
+    scenario_test.go:453: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s5_no-main-requirement_18efa0aee65a2434.orders":8775059019907111481},"snapshot_id":8775059019907111481,"ever_on_main":true}
+    scenario_test.go:453: reader [seed] {"table":"s5_no-main-requirement_18efa0aee65a2434.orders","snapshot_id":8775059019907111481,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[8775059019907111481]}
+    scenario_test.go:453: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s5_no-main-requirement_18efa0aee65a2434.orders":8128861061633571821},"snapshot_id":8128861061633571821}
+    scenario_test.go:453: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"s5_no-main-requirement_18efa0aee65a2434.orders":866644729484538345},"snapshot_id":866644729484538345}
+    scenario_test.go:453: reader [after staging A and B] {"table":"s5_no-main-requirement_18efa0aee65a2434.orders","snapshot_id":8775059019907111481,"row_count":2,"batch_ids":["previous"],"snapshot_count":3,"main_snapshot_log":[8775059019907111481]}
+    scenario_test.go:384: publisher exit 0: {"outcome":"published","run_id":"B","batch_seq":2,"snapshots":{"s5_no-main-requirement_18efa0aee65a2434.orders":866644729484538345},"snapshot_id":866644729484538345,"ever_on_main":true}
+    scenario_test.go:384: reader [B published] {"table":"s5_no-main-requirement_18efa0aee65a2434.orders","snapshot_id":866644729484538345,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[8775059019907111481,866644729484538345]}
+    scenario_test.go:453: publisher A after race: {"outcome":"published","run_id":"A","batch_seq":1,"snapshots":{"s5_no-main-requirement_18efa0aee65a2434.orders":8128861061633571821},"snapshot_id":8128861061633571821,"ever_on_main":true}
+    scenario_test.go:453: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s5_no-main-requirement_18efa0aee65a2434/tables/orders]
+    scenario_test.go:453: reader [after A attempted] {"table":"s5_no-main-requirement_18efa0aee65a2434.orders","snapshot_id":8128861061633571821,"row_count":3,"batch_ids":["A"],"snapshot_count":3,"main_snapshot_log":[8775059019907111481,866644729484538345,8128861061633571821]}
+    scenario_test.go:458: control failed the full publisher's scenario as expected: reader = {Table:s5_no-main-requirement_18efa0aee65a2434.orders SnapshotID:0x16ea10ab4308 RowCount:3 BatchIDs:[A] SnapshotCount:3 MainLog:[8775059019907111481 866644729484538345 8128861061633571821]}, want snapshot 866644729484538345, rows 5, batch "B", 3 snapshots and main log [8775059019907111481 866644729484538345]
+        A returned published, want superseded
+=== RUN   TestScenarioS5Controls/no_batch_sequence_guard
+    scenario_test.go:453: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s5_no-batch-seq_18efa0af50a874a8.orders":8269656086205740505},"snapshot_id":8269656086205740505,"ever_on_main":true}
+    scenario_test.go:453: reader [seed] {"table":"s5_no-batch-seq_18efa0af50a874a8.orders","snapshot_id":8269656086205740505,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[8269656086205740505]}
+    scenario_test.go:453: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s5_no-batch-seq_18efa0af50a874a8.orders":406491340388727025},"snapshot_id":406491340388727025}
+    scenario_test.go:453: publisher exit 7: {"outcome":"staged","run_id":"B","batch_seq":2,"snapshots":{"s5_no-batch-seq_18efa0af50a874a8.orders":826694915136682677},"snapshot_id":826694915136682677}
+    scenario_test.go:453: reader [after staging A and B] {"table":"s5_no-batch-seq_18efa0af50a874a8.orders","snapshot_id":8269656086205740505,"row_count":2,"batch_ids":["previous"],"snapshot_count":3,"main_snapshot_log":[8269656086205740505]}
+    scenario_test.go:453: publisher exit 0: {"outcome":"published","run_id":"B","batch_seq":2,"snapshots":{"s5_no-batch-seq_18efa0af50a874a8.orders":826694915136682677},"snapshot_id":826694915136682677,"ever_on_main":true}
+    scenario_test.go:453: reader [B published] {"table":"s5_no-batch-seq_18efa0af50a874a8.orders","snapshot_id":826694915136682677,"row_count":5,"batch_ids":["B"],"snapshot_count":3,"main_snapshot_log":[8269656086205740505,826694915136682677]}
+    scenario_test.go:453: publisher exit 0: {"outcome":"published","run_id":"A","batch_seq":1,"snapshots":{"s5_no-batch-seq_18efa0af50a874a8.orders":406491340388727025},"snapshot_id":406491340388727025,"ever_on_main":true}
+    scenario_test.go:453: reader [after A attempted] {"table":"s5_no-batch-seq_18efa0af50a874a8.orders","snapshot_id":406491340388727025,"row_count":3,"batch_ids":["A"],"snapshot_count":3,"main_snapshot_log":[8269656086205740505,826694915136682677,406491340388727025]}
+    scenario_test.go:458: control failed the full publisher's scenario as expected: reader = {Table:s5_no-batch-seq_18efa0af50a874a8.orders SnapshotID:0x16ea106b8788 RowCount:3 BatchIDs:[A] SnapshotCount:3 MainLog:[8269656086205740505 826694915136682677 406491340388727025]}, want snapshot 826694915136682677, rows 5, batch "B", 3 snapshots and main log [8269656086205740505 826694915136682677]
+        A returned published, want superseded
+=== RUN   TestScenarioS5Controls/no_recovery
+    scenario_test.go:462: publisher exit 0: {"outcome":"published","run_id":"previous","batch_seq":0,"snapshots":{"s5_no_recovery_18efa0afd5e5fc1c.orders":8328965404600213115},"snapshot_id":8328965404600213115,"ever_on_main":true}
+    scenario_test.go:462: reader [seed] {"table":"s5_no_recovery_18efa0afd5e5fc1c.orders","snapshot_id":8328965404600213115,"row_count":2,"batch_ids":["previous"],"snapshot_count":1,"main_snapshot_log":[8328965404600213115]}
+    scenario_test.go:462: publisher exit 7: {"outcome":"staged","run_id":"A","batch_seq":1,"snapshots":{"s5_no_recovery_18efa0afd5e5fc1c.orders":5906808770304631159},"snapshot_id":5906808770304631159}
+    scenario_test.go:462: reader [after staging] {"table":"s5_no_recovery_18efa0afd5e5fc1c.orders","snapshot_id":8328965404600213115,"row_count":2,"batch_ids":["previous"],"snapshot_count":2,"main_snapshot_log":[8328965404600213115]}
+    scenario_test.go:462: publisher exit 1: {"outcome":"error","run_id":"A","batch_seq":1,"error":"GatewayTimeout: proxy withheld the commit response"}
+    scenario_test.go:462: reader [after lost acknowledgement] {"table":"s5_no_recovery_18efa0afd5e5fc1c.orders","snapshot_id":5906808770304631159,"row_count":3,"batch_ids":["A"],"snapshot_count":2,"main_snapshot_log":[8328965404600213115,5906808770304631159]}
+    scenario_test.go:462: Lakekeeper commit HTTP statuses: [200], paths: [/catalog/v1/01a25b7b-e7c4-7698-802c-12b28accf072/namespaces/s5_no_recovery_18efa0afd5e5fc1c/tables/orders]
+    scenario_test.go:465: control failed the full publisher's scenario as expected: publisher = error/1, want already_published/6 (GatewayTimeout: proxy withheld the commit response)
+--- PASS: TestScenarioS5Controls (5.60s)
+    --- PASS: TestScenarioS5Controls/no_main_requirement (1.78s)
+    --- PASS: TestScenarioS5Controls/no_batch_sequence_guard (2.24s)
+    --- PASS: TestScenarioS5Controls/no_recovery (1.58s)
+PASS
+ok  	publish-barrier/integration	199.401s
+=== RUN   TestFixtureGates
+=== RUN   TestFixtureGates/verdict-pass.json/run_results.json
+=== RUN   TestFixtureGates/verdict-inconclusive.json/run_results.json
+=== RUN   TestFixtureGates/verdict-fail.json/run_results.json
+=== RUN   TestFixtureGates/verdict-pass.json/run_results-fail.json
+--- PASS: TestFixtureGates (0.00s)
+    --- PASS: TestFixtureGates/verdict-pass.json/run_results.json (0.00s)
+    --- PASS: TestFixtureGates/verdict-inconclusive.json/run_results.json (0.00s)
+    --- PASS: TestFixtureGates/verdict-fail.json/run_results.json (0.00s)
+    --- PASS: TestFixtureGates/verdict-pass.json/run_results-fail.json (0.00s)
+=== RUN   TestReceiptBinding
+=== RUN   TestReceiptBinding/snapshot
+=== RUN   TestReceiptBinding/parquet
+=== RUN   TestReceiptBinding/dataprof
+=== RUN   TestReceiptBinding/dbt
+--- PASS: TestReceiptBinding (0.06s)
+    --- PASS: TestReceiptBinding/snapshot (0.04s)
+    --- PASS: TestReceiptBinding/parquet (0.01s)
+    --- PASS: TestReceiptBinding/dataprof (0.01s)
+    --- PASS: TestReceiptBinding/dbt (0.01s)
+PASS
+ok  	publish-barrier/internal/lab	0.429s

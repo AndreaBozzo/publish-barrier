@@ -1,0 +1,7 @@
+publish_gate:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: ':memory:'
+      threads: 1

@@ -1,0 +1,7 @@
+name: publish_gate
+version: '1.0.0'
+config-version: 2
+profile: publish_gate
+models:
+  publish_gate:
+    +materialized: ephemeral

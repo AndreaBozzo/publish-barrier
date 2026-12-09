@@ -1,0 +1,44 @@
+=== RUN   TestReceiptBinding
+=== RUN   TestReceiptBinding/snapshot
+    gate_test.go:68: snapshot guard returned "", <nil>, want "gate_unbound"
+--- FAIL: TestReceiptBinding (0.03s)
+    --- FAIL: TestReceiptBinding/snapshot (0.03s)
+FAIL
+FAIL	publish-barrier/internal/lab	0.388s
+FAIL
+=== RUN   TestReceiptBinding
+=== RUN   TestReceiptBinding/parquet
+    gate_test.go:68: parquet guard returned "", <nil>, want "gate_unbound"
+--- FAIL: TestReceiptBinding (0.01s)
+    --- FAIL: TestReceiptBinding/parquet (0.01s)
+FAIL
+FAIL	publish-barrier/internal/lab	0.636s
+FAIL
+=== RUN   TestReceiptBinding
+=== RUN   TestReceiptBinding/dataprof
+    gate_test.go:68: dataprof guard returned "", <nil>, want "gate_unbound"
+--- FAIL: TestReceiptBinding (0.01s)
+    --- FAIL: TestReceiptBinding/dataprof (0.01s)
+FAIL
+FAIL	publish-barrier/internal/lab	0.724s
+FAIL
+=== RUN   TestReceiptBinding
+=== RUN   TestReceiptBinding/dbt
+    gate_test.go:68: dbt guard returned "", <nil>, want "gate_unbound"
+--- FAIL: TestReceiptBinding (0.03s)
+    --- FAIL: TestReceiptBinding/dbt (0.03s)
+FAIL
+FAIL	publish-barrier/internal/lab	0.452s
+FAIL
+=== RUN   TestReceiptBinding
+=== RUN   TestReceiptBinding/snapshot
+=== RUN   TestReceiptBinding/parquet
+=== RUN   TestReceiptBinding/dataprof
+=== RUN   TestReceiptBinding/dbt
+--- PASS: TestReceiptBinding (0.05s)
+    --- PASS: TestReceiptBinding/snapshot (0.03s)
+    --- PASS: TestReceiptBinding/parquet (0.01s)
+    --- PASS: TestReceiptBinding/dataprof (0.00s)
+    --- PASS: TestReceiptBinding/dbt (0.00s)
+PASS
+ok  	publish-barrier/internal/lab	0.460s
